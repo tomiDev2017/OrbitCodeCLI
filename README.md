@@ -1,16 +1,11 @@
 <div align="center">
 
-```
-         ▄    ▀ ▄                ▄
-█▀▀█ █▀▀ █▀▀█ █ █▀▀  █▀▀▀ █▀▀█ █▀▀█ █▀▀█
-█  █ █   █  █ █ █    █    █  █ █  █ █▀▀▀
-▀▀▀▀ ▀   ▀▀▀▀ ▀ ▀▀▀  ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀
-```
+# 🪐 OrbitCode 🚀
 
 **An AI coding agent for your terminal.**
 Use free cloud models, or run fully local with Ollama.
 
-🪐 Windows · Terminal UI · Free · Local or cloud
+💻 Windows · ⌨️ Terminal UI · 🆓 Free · 🏠 Local or ☁️ Cloud
 
 </div>
 

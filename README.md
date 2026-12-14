@@ -5,9 +5,12 @@
 **An AI coding agent for your terminal.**
 Use free cloud models, or run fully local with Ollama.
 
-💻 Windows · ⌨️ Terminal UI · 🆓 Free · 🏠 Local or ☁️ Cloud
+💻 Windows & Linux · ⌨️ Terminal UI · 🆓 Free · 🏠 Local or ☁️ Cloud
 
 </div>
+
+> [!TIP]
+> **After installing, open a terminal and type `orbitcode` to start.**
 
 ---
 
@@ -34,46 +37,89 @@ It works two ways:
 
 | | Minimum |
 |---|---|
-| **System** | Windows 10 or 11 (64-bit) |
+| **System** | Windows 10 or 11 (64-bit), or Linux (64-bit, x86-64) |
 | **Disk** | About 300 MB for OrbitCode, plus 5–20 GB per local model |
 | **Internet** | Needed for cloud models. Not needed for local models. |
 | **For local models** | [Ollama](https://ollama.com) and ideally a graphics card with 8 GB or more (see [Choosing a local model](#choosing-a-local-model)) |
 
 ## Installation
 
-1. Go to [**Releases**](../../releases) and download the latest `OrbitCode-vX.X.X-windows-x64.zip`.
-2. Extract the zip anywhere.
-3. Double-click **`Install OrbitCode.cmd`**.
-4. Open a **new** terminal window (PowerShell, Command Prompt or Windows Terminal).
-5. Check that it worked:
+> [!WARNING]
+> **Only download OrbitCode from this GitHub page.** Copies from other websites may be modified and contain viruses.
+
+Go to [**Releases**](../../releases) and download the file for your system:
+
+| System | Download |
+|---|---|
+| Windows | `OrbitCode-windows-x64.zip` |
+| Linux | `OrbitCode-linux-x64.tar.gz` |
+
+### Windows
+
+1. Extract `OrbitCode-windows-x64.zip` anywhere.
+2. Double-click **`Install OrbitCode.cmd`**.
+3. Open a **new** terminal window (PowerShell, Command Prompt or Windows Terminal).
+4. Check that it worked:
    ```
    orbitcode --version
    ```
 
 The installer copies OrbitCode to `%LOCALAPPDATA%\Programs\OrbitCode` and adds it to your PATH. It doesn't need administrator rights.
 
-### What's in the zip
+**To start OrbitCode,** open a terminal and type `orbitcode`.
 
-| File | What it does |
-|---|---|
-| `orbitcode.exe` | OrbitCode itself |
-| `Install OrbitCode.cmd` | Installs OrbitCode and adds it to your PATH |
-| `Uninstall OrbitCode.cmd` | Removes OrbitCode and takes it off your PATH |
-| `install-orbitcode.ps1` | The script the two `.cmd` files run |
-| `Modelfile` | Settings for the recommended local model |
-| `Create OrbitCode Model.cmd` | Creates the `orbitcode` model in Ollama |
-| `THIRD-PARTY-NOTICES.txt` | Licenses of the open-source software inside OrbitCode |
+### Linux
+
+1. Extract the download and run the installer:
+   ```
+   tar -xzf OrbitCode-linux-x64.tar.gz
+   cd OrbitCode-linux-x64
+   ./install.sh
+   ```
+2. Open a **new** terminal.
+3. Check that it worked:
+   ```
+   orbitcode --version
+   ```
+
+The installer copies OrbitCode to `~/.local/bin` and adds it to your PATH. It doesn't need `sudo`.
+
+**To start OrbitCode,** open a terminal and type `orbitcode`.
+
+### Verify your download (optional)
+
+Every release lists a **SHA-256 checksum** for each file. If the checksum of your download matches the one on the release page, the file is the original and hasn't been modified.
+
+- **Windows (PowerShell):**
+  ```
+  Get-FileHash OrbitCode-windows-x64.zip
+  ```
+- **Linux:**
+  ```
+  sha256sum OrbitCode-linux-x64.tar.gz
+  ```
+
+### What's in the download
+
+| Windows | Linux | What it does |
+|---|---|---|
+| `orbitcode.exe` | `orbitcode` | OrbitCode itself |
+| `Install OrbitCode.cmd` | `install.sh` | Installs OrbitCode and adds it to your PATH |
+| `Uninstall OrbitCode.cmd` | `install.sh --uninstall` | Removes OrbitCode and takes it off your PATH |
+| `install-orbitcode.ps1` | | The script the two `.cmd` files run |
+| `THIRD-PARTY-NOTICES.txt` | `THIRD-PARTY-NOTICES.txt` | Licenses of third-party components |
 
 ## Quick start
 
 1. Open a terminal **inside your project folder**:
    ```
-   cd C:\path\to\your\project
+   cd path/to/your/project
    ```
-2. Start OrbitCode:
+2. Start OrbitCode by typing:
    ```
    orbitcode
    ```
+   That's the only command you need. OrbitCode opens right in your terminal.
 3. Choose a model: press `Ctrl+P` and search for **model**.
 4. Type what you want, for example:
    > Explain what this project does.
@@ -89,10 +135,16 @@ The installer copies OrbitCode to `%LOCALAPPDATA%\Programs\OrbitCode` and adds i
    ```
    ollama pull qwen3.5:9b
    ```
-3. Double-click **`Create OrbitCode Model.cmd`** from the zip. This creates a model called `orbitcode`, with a bigger memory (context window) so it remembers the whole conversation.
-4. In OrbitCode, choose the **`orbitcode`** model.
+3. Give the model a bigger memory (context window), so it remembers the whole conversation:
+   - **Windows:** run `setx OLLAMA_CONTEXT_LENGTH 16384` in PowerShell, then quit Ollama (right-click its icon by the clock → Quit) and open it again.
+   - **Linux:** run `sudo systemctl edit ollama`, add these two lines, save, then run `sudo systemctl restart ollama`:
+     ```
+     [Service]
+     Environment="OLLAMA_CONTEXT_LENGTH=16384"
+     ```
+4. In OrbitCode, press `Ctrl+P`, search for **model** and choose the model you downloaded.
 
-OrbitCode finds your Ollama models automatically. You can also choose any other model you've downloaded.
+OrbitCode finds your Ollama models automatically.
 
 ### Choosing a local model
 
@@ -105,16 +157,14 @@ Speed depends on your **graphics card memory (VRAM)**, not your disk space. The 
 | 16 GB | gpt-oss 20B | `ollama pull gpt-oss:20b` |
 | 24 GB or more | Qwen3-Coder 30B | `ollama pull qwen3-coder:30b` |
 
-To check your graphics card memory: **Task Manager → Performance → GPU → Dedicated GPU memory**.
-
-If you use a different model with `Create OrbitCode Model.cmd`, open `Modelfile` in Notepad, change the `FROM` line to that model, save, and run the `.cmd` again.
+To check your graphics card memory: on Windows, **Task Manager → Performance → GPU → Dedicated GPU memory**. On Linux with an NVIDIA card, run `nvidia-smi`.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `orbitcode` | Starts OrbitCode in the current folder |
-| `orbitcode C:\path\to\project` | Starts OrbitCode in a specific folder |
+| `orbitcode path/to/project` | Starts OrbitCode in a specific folder |
 | `orbitcode --continue` | Continues your last session |
 | `orbitcode run "your message"` | Runs one message without opening the interface |
 | `orbitcode models` | Lists available models |
@@ -144,38 +194,37 @@ OrbitCode can edit files, delete files and run commands on your computer, and AI
 The model probably doesn't fit in your graphics card. While it's answering, run `ollama ps` in another terminal. If the PROCESSOR column doesn't say `100% GPU`, use a smaller model from the [table above](#choosing-a-local-model). The first message of each session is always the slowest.
 
 **The AI forgets what it said earlier.**
-Its memory (context window) is too small. Use the `orbitcode` model made with `Create OrbitCode Model.cmd`, and start a new session.
+Its memory (context window) is too small. Set `OLLAMA_CONTEXT_LENGTH` as shown in [Using local models](#using-local-models-ollama), restart Ollama, and start a new session.
 
 **`orbitcode` isn't recognized as a command.**
-Open a **new** terminal after installing. If it still doesn't work, run `Install OrbitCode.cmd` again.
+Open a **new** terminal after installing. If it still doesn't work, run the installer again.
 
 **The installer or update says the file is in use.**
-OrbitCode keeps a background server running. Close OrbitCode, run `orbitcode service stop`, and try again.
+OrbitCode keeps a background server running. Close OrbitCode, run `orbitcode service stop`, and try again. The installer also tries to do this for you.
 
 **The AI writes code in the chat instead of editing the file.**
 Some smaller models are weaker at using tools. Try one of the recommended models, or ask it directly to edit the file.
 
 ## Uninstalling
 
-Double-click **`Uninstall OrbitCode.cmd`**. It removes OrbitCode and takes it off your PATH. Your Ollama models stay installed; remove them with `ollama rm model-name` if you want.
+On Windows, double-click **`Uninstall OrbitCode.cmd`**. On Linux, run `./install.sh --uninstall`. Both remove OrbitCode **completely**: the program, its PATH entry, and all its settings, sessions, chat history and saved logins. They ask for confirmation first, because this can't be undone. Ollama and your models stay installed; remove them with `ollama rm model-name` if you want.
 
 ## FAQ
 
 **Is OrbitCode free?**
 Yes. The free cloud models and local models through Ollama cost nothing.
 
+**I found OrbitCode on another website. Is it safe?**
+Not necessarily. The only official place to download OrbitCode is this GitHub page. If you got it somewhere else, delete it and download it again from [Releases](../../releases).
+
 **Does my code get sent anywhere?**
 With local models, no: everything runs on your computer. With cloud models, your messages are sent to that model's provider.
 
-**Does it work on Mac or Linux?**
-Not yet. OrbitCode is Windows-only for now.
+**Does it work on Mac?**
+Not yet. OrbitCode is available for Windows and Linux (64-bit) for now.
 
 **Is OrbitCode open source?**
-No. OrbitCode is closed source. It's built on open-source software, listed in `THIRD-PARTY-NOTICES.txt`.
-
-## Credits
-
-OrbitCode is built on [OpenCode](https://github.com/anomalyco/opencode), which is licensed under the MIT License. OrbitCode is not affiliated with or endorsed by OpenCode. The licenses of OpenCode and the other open-source components are included in `THIRD-PARTY-NOTICES.txt`.
+No. OrbitCode is closed source.
 
 ---
 
